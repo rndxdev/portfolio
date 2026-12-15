@@ -1,6 +1,6 @@
 <template>
   <nav class="sticky top-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border" aria-label="Main navigation">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
       <router-link to="/" class="font-mono text-sm font-semibold gradient-text hover:opacity-80 transition-opacity">
         rndx.dev
       </router-link>
@@ -16,18 +16,7 @@
         >
           {{ link.label }}
         </router-link>
-        <button
-          type="button"
-          @click="palette.open()"
-          aria-label="Open command palette"
-          aria-keyshortcuts="Meta+K Control+K"
-          class="flex items-center gap-2 text-xs text-muted hover:text-text border border-border hover:border-accent/50 rounded-lg px-2.5 py-1.5 transition-colors duration-300"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-          </svg>
-          <kbd class="font-mono">⌘K</kbd>
-        </button>
+        <FollowOnX size="sm" label="Follow" />
       </div>
 
       <!-- Mobile hamburger -->
@@ -61,6 +50,9 @@
           >
             {{ link.label }}
           </router-link>
+          <div class="py-3">
+            <FollowOnX size="sm" />
+          </div>
         </div>
       </div>
     </transition>
@@ -69,16 +61,12 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useCommandPalette } from '../../composables/useCommandPalette.js'
+import FollowOnX from '../shared/FollowOnX.vue'
 
-const palette = useCommandPalette()
 const mobileOpen = ref(false)
 const links = [
+  { to: '/articles', label: 'Articles' },
   { to: '/about', label: 'About' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/certifications', label: 'Certs' },
-  { to: '/resume', label: 'Résumé' },
-  { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
 ]
 </script>

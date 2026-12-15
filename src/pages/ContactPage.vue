@@ -3,11 +3,23 @@
     <template v-if="!submitted">
     <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-4 animate-fade-up"><span class="gradient-text">Contact</span></h1>
     <p class="text-muted mb-2">
-      Have a question or want to work together? Drop me a message or email me at
+      Got a problem worth solving? Whether you run a business or just need something to work, tell me about it. Email me at
       <a href="mailto:hello@rndx.dev" class="text-accent hover:underline transition-colors">hello@rndx.dev</a>.
     </p>
+    <a :href="X_URL" target="_blank" rel="noopener noreferrer"
+      :aria-label="`Message @${X_HANDLE} on X (opens in new tab)`"
+      class="my-8 flex items-center gap-4 rounded-xl border border-border bg-surface p-4 hover:border-text/40 transition-colors">
+      <span class="flex items-center justify-center w-10 h-10 rounded-full bg-text text-bg shrink-0" aria-hidden="true">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+      </span>
+      <span class="flex-1">
+        <span class="block text-sm font-medium text-text">Fastest reply: DM me on X</span>
+        <span class="block text-sm text-muted font-mono">@{{ X_HANDLE }}</span>
+      </span>
+      <span class="text-muted" aria-hidden="true">&rarr;</span>
+    </a>
     <p class="text-sm text-muted mb-10">
-      Fields marked with <span class="text-rose">*</span> are required.
+      Prefer the form? Fields marked with <span class="text-rose">*</span> are required.
     </p>
 
     <form
@@ -84,14 +96,18 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { useSeo } from '../composables/useSeo.js'
+import { contactPageNode } from '../lib/schema.js'
+import { X_HANDLE, X_URL } from '../site.config.js'
 
 useSeo({
-  title: 'Contact',
-  description: 'Get in touch with Ryan Dickinson — for collaboration, questions, or open-source work.',
+  title: 'Contact: Get Your Problem Solved',
+  description: 'Have a problem you need solved? Contact rndx for AI and modern tech solutions for your business or personal project.',
   breadcrumbs: [
     { name: 'Home', path: '/' },
     { name: 'Contact', path: '/contact' },
   ],
+  keywords: ['hire AI automation help', 'AI business solutions contact'],
+  schema: [contactPageNode()],
 })
 
 const submitted = ref(false)

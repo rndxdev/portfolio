@@ -1,1 +1,12 @@
+/certifications  /about  301!
+/resume  /about  301!
+/projects  /  301!
+/blog/building-the-safe-ice-tool  /articles  301!
+/blog/shelloveu-a-shell-you-actually-want-to-use  /articles  301!
+/articles/building-the-safe-ice-tool  /articles  301!
+/articles/shelloveu-a-shell-you-actually-want-to-use  /articles  301!
+/articles/hello-world  /articles/i-build-things-on-the-internet  301!
+/blog/hello-world  /articles/i-build-things-on-the-internet  301!
+/blog  /articles  301!
+/blog/*  /articles/:splat  301!
 /*    /index.html   200

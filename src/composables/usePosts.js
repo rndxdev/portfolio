@@ -34,6 +34,18 @@ renderer.link = function ({ href, title, tokens }) {
   return html
 }
 
+renderer.heading = function ({ tokens, depth, text }) {
+  const inner = this.parser.parseInline(tokens)
+  if (depth === 1) return `<h1>${inner}</h1>\n`
+  const id = text
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+  return `<h${depth} id="${id}" class="group scroll-mt-24">${inner} <a href="#${id}" class="heading-anchor" aria-label="Link to this section">#</a></h${depth}>\n`
+}
+
 marked.setOptions({
   renderer,
   highlight(code, lang) {
@@ -56,12 +68,31 @@ function parseFrontmatter(raw) {
   const content = match[2]
   const data = {}
 
-  for (const line of yaml.split('\n')) {
+  let listKey = null
+  for (const rawLine of yaml.split('\n')) {
+    const line = rawLine.replace(/\r$/, '')
+
+    // Block lists (one item per line, commas allowed):
+    //   takeaways:
+    //     - "First point, with commas"
+    const item = line.match(/^\s+-\s+(.*)$/)
+    if (item && listKey) {
+      data[listKey].push(item[1].trim().replace(/^(["'])(.*)\1$/, '$2'))
+      continue
+    }
+    listKey = null
+
     const colonIndex = line.indexOf(':')
     if (colonIndex === -1) continue
 
     const key = line.slice(0, colonIndex).trim()
     let value = line.slice(colonIndex + 1).trim()
+
+    if (value === '') {
+      listKey = key
+      data[key] = []
+      continue
+    }
 
     // Remove surrounding quotes
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
@@ -108,8 +139,13 @@ function parsePosts() {
         date: data.date ? new Date(data.date + 'T00:00:00') : new Date(),
         description: data.description || '',
         tags: data.tags || [],
+        takeaways: Array.isArray(data.takeaways) ? data.takeaways : [],
         published: data.published !== false,
         content: marked(content),
+        cover: data.cover || '',
+        wordCount: content.split(/\s+/).filter(Boolean).length,
+        readMinutes: Math.max(1, Math.round(content.split(/\s+/).filter(Boolean).length / 230)),
+        updated: data.updated ? new Date(data.updated + 'T00:00:00') : null,
       }
     })
     .filter((post) => post.published)

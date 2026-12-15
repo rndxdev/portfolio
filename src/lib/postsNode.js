@@ -1,4 +1,4 @@
-// Node-side blog reader — used at BUILD time by vite.config.js (RSS, sitemap, OG
+// Node-side blog reader, used at BUILD time by vite.config.js (RSS, sitemap, OG
 // images). The browser/runtime equivalent is src/composables/usePosts.js.
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -8,6 +8,7 @@ function parseFrontmatter(raw) {
   if (!match) return { data: {}, content: raw }
   const data = {}
   for (const line of match[1].split('\n')) {
+    if (/^\s+-\s/.test(line)) continue
     const i = line.indexOf(':')
     if (i === -1) continue
     const key = line.slice(0, i).trim()
@@ -37,6 +38,7 @@ export function readPosts(dir) {
         slug,
         title: data.title || slug,
         date: data.date || '1970-01-01',
+        updated: data.updated || null,
         description: data.description || '',
         tags: data.tags || [],
         published: data.published !== false,

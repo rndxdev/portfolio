@@ -47,10 +47,10 @@
         Back home
       </router-link>
       <router-link
-        to="/projects"
+        to="/articles"
         class="inline-flex items-center gap-2 px-6 py-3 border border-border text-sm text-muted hover:text-text hover:border-accent/50 transition-all duration-300 rounded-lg hover:scale-105"
       >
-        View projects
+        Read the articles
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
         </svg>
@@ -60,13 +60,11 @@
 </template>
 
 <script setup>
-import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
 import { useSeo } from '../composables/useSeo.js'
 
 const route = useRoute()
 const attemptedPath = route.fullPath
 
-useSeo({ title: 'Page not found' })
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
+useSeo({ title: 'Page not found', noindex: true })
 </script>

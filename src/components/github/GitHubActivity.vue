@@ -36,40 +36,6 @@
     <!-- Contribution graph (real GitHub data, fetched at build time) -->
     <GitHubContributions class="mt-6" />
 
-    <!-- Top repositories -->
-    <div v-if="topRepos.length" class="mt-6">
-      <h3 class="text-sm font-mono text-accent mb-3">Most-starred repositories</h3>
-      <ul class="grid sm:grid-cols-2 gap-3">
-        <li v-for="repo in topRepos" :key="repo.id">
-          <a
-            :href="repo.html_url"
-            target="_blank"
-            rel="noopener noreferrer"
-            :aria-label="`${repo.name} repository on GitHub (opens in new tab)`"
-            class="gradient-border block rounded-xl bg-surface p-4 h-full"
-          >
-            <div class="flex items-center justify-between gap-3">
-              <span class="font-mono text-sm text-text truncate">{{ repo.name }}</span>
-              <span class="shrink-0 flex items-center gap-1 text-xs text-amber">
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.786 1.402 8.174L12 18.897l-7.336 3.863 1.402-8.174L.132 9.21l8.2-1.192z" />
-                </svg>
-                {{ formatNum(repo.stargazers_count) }}
-              </span>
-            </div>
-            <p v-if="repo.description" class="text-xs text-muted mt-2 line-clamp-2">{{ repo.description }}</p>
-            <span
-              v-if="repo.language"
-              class="inline-flex items-center gap-1.5 mt-3 text-xs font-mono text-muted"
-            >
-              <span class="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true" />
-              {{ repo.language }}
-            </span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
     <!-- Error fallback -->
     <p v-if="error" class="mt-4 text-sm text-muted">
       Live stats are taking a break (GitHub rate limit). Visit
@@ -95,7 +61,6 @@ const props = defineProps({
 const loading = ref(true)
 const error = ref(false)
 const stats = ref({ stars: 0, repos: 0, followers: 0, forks: 0 })
-const topRepos = ref([])
 
 const profileUrl = computed(() => `https://github.com/${props.username}`)
 
@@ -139,10 +104,6 @@ onMounted(async () => {
       followers: user.followers,
       forks: owned.reduce((sum, r) => sum + r.forks_count, 0),
     }
-    topRepos.value = owned
-      .slice()
-      .sort((a, b) => b.stargazers_count - a.stargazers_count)
-      .slice(0, 4)
   } catch {
     error.value = true
   } finally {

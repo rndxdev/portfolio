@@ -84,7 +84,17 @@ function githubContributions(username) {
 }
 
 // Published blog posts → routes, for prerendering and the sitemap.
-const dynamicRoutes = readPosts(BLOG_DIR).map((p) => '/blog/' + p.slug)
+const dynamicRoutes = readPosts(BLOG_DIR).map((p) => '/articles/' + p.slug)
+
+// Old URLs kept only as redirects: never prerendered or listed in the sitemap.
+const REDIRECTED = ['/certifications', '/resume', '/projects', '/blog']
+
+// Sitemap lastmod: each article's own date; listing pages use the newest article.
+const postDates = Object.fromEntries(
+  readPosts(BLOG_DIR).map((p) => ['/articles/' + p.slug, new Date(`${p.updated || p.date}T00:00:00Z`)]),
+)
+const newest = new Date(Math.max(...Object.values(postDates).map(Number), Date.parse('2026-12-15')))
+const sitemapLastmod = { '*': newest, ...postDates }
 
 // Generate an RSS 2.0 feed from the blog at build time.
 function rssFeed() {
@@ -94,7 +104,7 @@ function rssFeed() {
       const posts = readPosts(BLOG_DIR)
       const items = posts
         .map((p) => {
-          const url = `${SITE_URL}/blog/${p.slug}`
+          const url = `${SITE_URL}/articles/${p.slug}`
           return `    <item>
       <title>${xmlEscape(p.title)}</title>
       <link>${url}</link>
@@ -109,8 +119,8 @@ ${p.tags.map((t) => `      <category>${xmlEscape(t)}</category>`).join('\n')}
       const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${xmlEscape(SITE_NAME)} — Blog</title>
-    <link>${SITE_URL}/blog</link>
+    <title>${xmlEscape(SITE_NAME)} | Articles</title>
+    <link>${SITE_URL}/articles</link>
     <description>${xmlEscape(SITE_DESCRIPTION)}</description>
     <language>en-us</language>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
@@ -181,13 +191,13 @@ function ogImages() {
       this.emitFile({
         type: 'asset',
         fileName: 'og-image.png',
-        source: renderCard({ kicker: '$ whoami', title: SITE_NAME, subtitle: 'Full-Stack Developer · Michigan' }),
+        source: renderCard({ kicker: '$ whoami', title: SITE_NAME, subtitle: 'Problem Solver · AI & Modern Tech · @rndx_dev' }),
       })
       for (const p of readPosts(BLOG_DIR)) {
         this.emitFile({
           type: 'asset',
           fileName: `og/${p.slug}.png`,
-          source: renderCard({ kicker: 'BLOG · rndx.dev', title: p.title, subtitle: SITE_NAME }),
+          source: renderCard({ kicker: 'ARTICLE · rndx.dev', title: p.title, subtitle: 'by @rndx_dev · rndx.dev' }),
         })
       }
     },
@@ -203,16 +213,20 @@ export default defineConfig({
     ogImages(),
     Sitemap({
       hostname: SITE_URL,
-      dynamicRoutes: ['/about', '/projects', '/certifications', '/resume', '/blog', '/contact', ...dynamicRoutes],
-      exclude: ['/:pathMatch(.*)*'],
+      dynamicRoutes: ['/about', '/articles', '/contact', ...dynamicRoutes],
+      exclude: ['/:pathMatch(.*)*', ...REDIRECTED],
       readable: true,
+      lastmod: sitemapLastmod,
+      changefreq: { '*': 'monthly', '/': 'weekly', '/articles': 'weekly' },
+      priority: { '*': 0.6, '/': 1.0, '/articles': 0.9, ...Object.fromEntries(dynamicRoutes.map((r) => [r, 0.8])) },
     }),
   ],
   // vite-ssg: prerender every static route plus each blog post to real HTML.
   ssgOptions: {
     formatting: 'minify',
     includedRoutes(paths) {
-      const staticPaths = paths.filter((p) => !p.includes(':'))
+      // Skip dynamic patterns and old URLs that only redirect (see public/_redirects).
+      const staticPaths = paths.filter((p) => !p.includes(':') && !REDIRECTED.includes(p))
       return [...new Set([...staticPaths, ...dynamicRoutes])]
     },
   },
