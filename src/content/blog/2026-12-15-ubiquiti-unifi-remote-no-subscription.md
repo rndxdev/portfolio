@@ -42,7 +42,7 @@ Administrators can manage computers across multiple locations from one central i
 
 That puts Ubiquiti in a market traditionally occupied by dedicated remote access software providers.
 
-For small businesses and independent IT professionals, the financial side is particularly interesting. Imagine supporting several businesses with dozens of workstations without paying another recurring remote desktop licensing fee. The savings grow with every device you manage.
+For small businesses and independent IT professionals, the financial side is particularly interesting. According to Dong Knows Tech, you can control an unlimited number of computers at no cost. Imagine supporting several businesses with dozens of workstations without paying another recurring remote desktop licensing fee. The savings grow with every device you manage.
 
 ## Remote access even when your operating system fails
 
@@ -54,19 +54,26 @@ Unlike remote desktop software, hardware KVM access doesn't depend on Windows, m
 
 The device offers:
 
-- Video resolution up to 4K
-- Power over Ethernet
+- Video resolution up to 4K over HDMI and USB-C
+- Power over Ethernet (or USB-C power)
 - BIOS-level access
-- Virtual USB media
+- USB disk support
+- A 1.69″ touchscreen, an HDMI port and four USB-C ports (one for power)
 - Optional remote power management
 - Optional serial console connectivity
-- Rack mounting for up to eight devices
+- Rack mounting for up to eight devices in 1U
 
 Imagine a server hundreds of miles away that fails to boot after an update. Instead of driving to the site, or talking someone through plugging in a monitor and keyboard, you could diagnose and recover the system remotely.
 
 For system administrators, managed service providers and homelab enthusiasts, that's a compelling capability.
 
-The hardware is listed at **$199** before applicable surcharges, with availability expected in **January 2027**.
+The hardware is listed at **$199** (**$219** with the store's surcharge included), with availability expected in **January 2027**. It's a pre-order: the store takes no payment today and gives you 36 hours to buy once your unit is ready.
+
+The accessories are listed separately and marked "Coming Soon":
+
+- Rack mount (up to eight units in 1U): $59
+- ATX power accessory for remote power cycling: $49
+- RS232 serial cables (DB9 or RJ45): $20 each
 
 ## The opportunity for small businesses
 
@@ -105,7 +112,7 @@ That's speculation, but it would be a fascinating direction.
 
 ## Final thoughts
 
-UniFi Remote is still early in its rollout. Its reliability, compatibility and long-term capabilities will need to be proven in real-world deployments, and it isn't a complete replacement for established RMM platforms today.
+UniFi Remote is currently in Early Access and requires Site Manager 5.13.1 or later. Its reliability, compatibility and long-term capabilities will need to be proven in real-world deployments, and it isn't a complete replacement for established RMM platforms today.
 
 But Ubiquiti's approach challenges a familiar assumption in the IT industry: that every new management capability needs another recurring subscription.
 
