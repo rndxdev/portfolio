@@ -132,32 +132,40 @@ ${items}
   }
 }
 
-// Wrap text into at most `maxLines` lines of ~`perLine` characters.
-function wrapText(text, perLine, maxLines) {
-  const words = String(text).split(/\s+/)
+// Greedy word-wrap into lines of at most ~`perLine` characters.
+function wrapWords(text, perLine) {
   const lines = []
   let line = ''
-  for (const w of words) {
-    if ((line + ' ' + w).trim().length > perLine && line) {
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
+    if (line && (line + ' ' + w).length > perLine) {
       lines.push(line)
       line = w
     } else {
-      line = (line + ' ' + w).trim()
+      line = line ? line + ' ' + w : w
     }
-    if (lines.length === maxLines - 1 && (line + ' ').length > perLine) break
   }
   if (line) lines.push(line)
-  if (lines.length > maxLines) {
-    lines.length = maxLines
-    lines[maxLines - 1] = lines[maxLines - 1].replace(/.{1}$/, '…')
-  }
-  return lines.slice(0, maxLines)
+  return lines
+}
+
+// Fit a title on the card: keep the large size when it fits in 3 lines,
+// otherwise shrink to 4 lines. Only if even that overflows, cut at a whole
+// word and add an ellipsis (never mid-word).
+function fitTitle(title) {
+  const big = wrapWords(title, 22)
+  if (big.length <= 3) return { lines: big, size: big.length >= 3 ? 74 : big.length === 2 ? 92 : 104 }
+  const small = wrapWords(title, 28)
+  if (small.length <= 4) return { lines: small, size: 60 }
+  const lines = small.slice(0, 4)
+  const words = lines[3].split(' ')
+  while (words.length > 1 && (words.join(' ') + '…').length > 28) words.pop()
+  lines[3] = words.join(' ').replace(/[\s,.;:–—-]+$/, '') + '…'
+  return { lines, size: 60 }
 }
 
 // Rasterize a 1200×630 branded social card to PNG (resvg + system fonts).
 function renderCard({ kicker, title, subtitle }) {
-  const lines = wrapText(title, 22, 3)
-  const size = lines.length >= 3 ? 74 : lines.length === 2 ? 92 : 104
+  const { lines, size } = fitTitle(title)
   const startY = 300 - (lines.length - 1) * (size * 0.6)
   const titleSvg = lines
     .map((l, i) => `<text x="80" y="${startY + i * size * 1.15}" font-family="Ubuntu, sans-serif" font-size="${size}" font-weight="700" fill="url(#g)">${xmlEscape(l)}</text>`)
