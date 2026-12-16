@@ -163,7 +163,12 @@ function fitTitle(title) {
   return { lines, size: 60 }
 }
 
-// Rasterize a 1200×630 branded social card to PNG (resvg + system fonts).
+// Ubuntu fonts for the social cards (Ubuntu Font Licence 1.0, see build/og-fonts/UFL.txt).
+const OG_FONTS = ['Ubuntu-Regular.ttf', 'Ubuntu-Bold.ttf', 'UbuntuMono-Regular.ttf'].map((f) =>
+  resolve(__dirname, 'build/og-fonts', f),
+)
+
+// Rasterize a 1200×630 branded social card to PNG (resvg + bundled Ubuntu fonts).
 function renderCard({ kicker, title, subtitle }) {
   const { lines, size } = fitTitle(title)
   const startY = 300 - (lines.length - 1) * (size * 0.6)
@@ -186,7 +191,11 @@ function renderCard({ kicker, title, subtitle }) {
   ${titleSvg}
   <text x="80" y="540" font-family="Ubuntu, sans-serif" font-size="34" fill="#a3a3a3">${xmlEscape(subtitle)}</text>
 </svg>`
-  return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 }, font: { loadSystemFonts: true, defaultFontFamily: 'Ubuntu' } })
+  return new Resvg(svg, {
+    fitTo: { mode: 'width', value: 1200 },
+    // Bundled fonts so cards render identically on every build machine.
+    font: { fontFiles: OG_FONTS, loadSystemFonts: false, defaultFontFamily: 'Ubuntu' },
+  })
     .render()
     .asPng()
 }
