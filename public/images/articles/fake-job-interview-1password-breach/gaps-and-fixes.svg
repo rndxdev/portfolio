@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 740" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Three gaps, three fixes: what let the attacker reach production and what 1Password changed</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/>
+    </marker>
+  </defs>
+  <rect width="680" height="740" rx="16" fill="#0a0a0a"/>
+  <rect x="0.5" y="0.5" width="679" height="739" rx="16" fill="none" stroke="#2a2a2a"/>
+
+  <text x="40" y="52" fill="#e5e5e5" font-size="25" font-weight="700">Three gaps, three fixes</text>
+  <text x="40" y="80" fill="#a3a3a3" font-size="15">What let a stolen token reach production, and what 1Password changed</text>
+
+  <g font-size="12" font-weight="700" letter-spacing="1.4">
+    <rect x="20" y="108" width="300" height="2" fill="#fb7185" fill-opacity="0.6"/>
+    <text x="20" y="130" fill="#fb7185">THE GAP</text>
+    <rect x="360" y="108" width="300" height="2" fill="#34d399" fill-opacity="0.6"/>
+    <text x="360" y="130" fill="#34d399">THE FIX</text>
+  </g>
+
+  <!-- row 1 -->
+  <g>
+    <rect x="20" y="145" width="300" height="160" rx="12" fill="#1a1012" stroke="#fb7185" stroke-opacity="0.45"/>
+    <text x="40" y="181" fill="#fb7185" font-size="13" font-weight="700" font-family="'JetBrains Mono', ui-monospace, monospace">01</text>
+    <text x="70" y="182" fill="#e5e5e5" font-size="18" font-weight="600">Personal → corporate</text>
+    <text fill="#a3a3a3" font-size="15"><tspan x="40" y="213">An SSH connection let malware</tspan><tspan x="40" y="237">on a personal PC reach a work</tspan><tspan x="40" y="261">laptop with partial security</tspan><tspan x="40" y="285">tooling.</tspan></text>
+
+    <line x1="326" y1="225" x2="352" y2="225" stroke="#6b6b6b" stroke-width="2" marker-end="url(#ah)"/>
+
+    <rect x="360" y="145" width="300" height="160" rx="12" fill="#0f1a15" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="380" y="182" fill="#e5e5e5" font-size="18" font-weight="600">Enforce it, don't ask</text>
+    <text fill="#a3a3a3" font-size="15"><tspan x="380" y="213">Inbound remote access blocked</tspan><tspan x="380" y="237">by a technical control. Partially</tspan><tspan x="380" y="261">managed Linux devices can't</tspan><tspan x="380" y="285">reach sensitive resources.</tspan></text>
+  </g>
+
+  <!-- row 2 -->
+  <g>
+    <rect x="20" y="325" width="300" height="160" rx="12" fill="#1a1012" stroke="#fb7185" stroke-opacity="0.45"/>
+    <text x="40" y="361" fill="#fb7185" font-size="13" font-weight="700" font-family="'JetBrains Mono', ui-monospace, monospace">02</text>
+    <text x="70" y="362" fill="#e5e5e5" font-size="18" font-weight="600">Tags skipped review</text>
+    <text fill="#a3a3a3" font-size="15"><tspan x="40" y="393">Pushing a release tag deployed</tspan><tspan x="40" y="417">code that never went through</tspan><tspan x="40" y="441">a pull request.</tspan></text>
+
+    <line x1="326" y1="405" x2="352" y2="405" stroke="#6b6b6b" stroke-width="2" marker-end="url(#ah)"/>
+
+    <rect x="360" y="325" width="300" height="160" rx="12" fill="#0f1a15" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="380" y="362" fill="#e5e5e5" font-size="18" font-weight="600">Only automation tags</text>
+    <text fill="#a3a3a3" font-size="15"><tspan x="380" y="393">Only approved release automation</tspan><tspan x="380" y="417">creates tags. Every change needs</tspan><tspan x="380" y="441">a maintainer's approval in a</tspan><tspan x="380" y="465">pull request first.</tspan></text>
+  </g>
+
+  <!-- row 3 -->
+  <g>
+    <rect x="20" y="505" width="300" height="160" rx="12" fill="#1a1012" stroke="#fb7185" stroke-opacity="0.45"/>
+    <text x="40" y="541" fill="#fb7185" font-size="13" font-weight="700" font-family="'JetBrains Mono', ui-monospace, monospace">03</text>
+    <text x="70" y="542" fill="#e5e5e5" font-size="18" font-weight="600">Branches saw secrets</text>
+    <text fill="#a3a3a3" font-size="15"><tspan x="40" y="573">Workflows on an unreviewed</tspan><tspan x="40" y="597">branch could read repository-</tspan><tspan x="40" y="621">level secrets.</tspan></text>
+
+    <line x1="326" y1="585" x2="352" y2="585" stroke="#6b6b6b" stroke-width="2" marker-end="url(#ah)"/>
+
+    <rect x="360" y="505" width="300" height="160" rx="12" fill="#0f1a15" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="380" y="542" fill="#e5e5e5" font-size="18" font-weight="600">Credentials per job</text>
+    <text fill="#a3a3a3" font-size="15"><tspan x="380" y="573">Issued only to reviewed code,</tspan><tspan x="380" y="597">scoped to one repository.</tspan><tspan x="380" y="621">Long-lived release tokens moved</tspan><tspan x="380" y="645">into protected environments.</tspan></text>
+  </g>
+
+  <text x="40" y="712" fill="#6b6b6b" font-size="12">Source: 1Password root-cause analysis, December 17, 2026 · rndx.dev</text>
+</svg>
