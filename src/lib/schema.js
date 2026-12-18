@@ -18,7 +18,7 @@ export function personNode() {
     name: AUTHOR.name,
     alternateName: [SITE_NAME, `@${X_HANDLE}`],
     url: `${SITE_URL}/about`,
-    image: { '@type': 'ImageObject', url: AUTHOR.avatar },
+    image: { '@type': 'ImageObject', url: `${SITE_URL}${AUTHOR.avatar}` },
     jobTitle: SITE_ROLE,
     description: AUTHOR.bio,
     address: { '@type': 'PostalAddress', addressRegion: AUTHOR.location, addressCountry: 'US' },

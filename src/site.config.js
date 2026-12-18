@@ -48,7 +48,7 @@ export const X_FOLLOW_URL = `https://x.com/intent/follow?screen_name=${X_HANDLE}
 // Author card shown on the feed and on every article.
 export const AUTHOR = {
   name: 'Ryan',
-  avatar: 'https://github.com/rndxdev.png',
+  avatar: '/images/avatar.jpg',
   bio: 'Problem solver. I use AI and modern tech to build practical solutions for businesses and individuals, and write about what actually works.',
   location: 'Michigan',
   topics: 'AI, automation, business solutions',

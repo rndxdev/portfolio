@@ -65,6 +65,7 @@ import GitHubActivity from '../components/github/GitHubActivity.vue'
 import HowIWork from '../components/about/HowIWork.vue'
 import { useSeo } from '../composables/useSeo.js'
 import { profilePageNode } from '../lib/schema.js'
+import { AUTHOR } from '../site.config.js'
 
 useSeo({
   title: 'About Ryan, Problem Solver',
@@ -81,5 +82,5 @@ useSeo({
 
 const githubUsername = 'rndxdev'
 const githubUrl = `https://github.com/${githubUsername}`
-const avatarUrl = `https://github.com/${githubUsername}.png`
+const avatarUrl = AUTHOR.avatar
 </script>
