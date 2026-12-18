@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 486" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>What one background agent costs per customer</title>
+<rect width="680" height="486" rx="16" fill="#0a0a0a"/><rect x="0.5" y="0.5" width="679" height="485" rx="16" fill="none" stroke="#2a2a2a"/>
+<text x="40" y="50" fill="#e5e5e5" font-size="22" font-weight="700">What one background agent costs per customer</text>
+<text x="40" y="76" fill="#a3a3a3" font-size="14">Runs every 15 minutes (2,880 runs a month). Each run: 20K input tokens, 15K cached, 1K output.</text>
+<line x1="190" y1="112" x2="190" y2="380" stroke="#1f1f1f" stroke-width="1"/><text x="190" y="400" fill="#6b6b6b" font-size="12" text-anchor="middle">$0</text>
+<line x1="268.84615384615387" y1="112" x2="268.84615384615387" y2="380" stroke="#1f1f1f" stroke-width="1"/><text x="268.84615384615387" y="400" fill="#6b6b6b" font-size="12" text-anchor="middle">$25</text>
+<line x1="347.69230769230774" y1="112" x2="347.69230769230774" y2="380" stroke="#1f1f1f" stroke-width="1"/><text x="347.69230769230774" y="400" fill="#6b6b6b" font-size="12" text-anchor="middle">$50</text>
+<line x1="426.53846153846155" y1="112" x2="426.53846153846155" y2="380" stroke="#1f1f1f" stroke-width="1"/><text x="426.53846153846155" y="400" fill="#6b6b6b" font-size="12" text-anchor="middle">$75</text>
+<line x1="505.3846153846154" y1="112" x2="505.3846153846154" y2="380" stroke="#1f1f1f" stroke-width="1"/><text x="505.3846153846154" y="400" fill="#6b6b6b" font-size="12" text-anchor="middle">$100</text>
+<line x1="584.2307692307693" y1="112" x2="584.2307692307693" y2="380" stroke="#1f1f1f" stroke-width="1"/><text x="584.2307692307693" y="400" fill="#6b6b6b" font-size="12" text-anchor="middle">$125</text>
+<line x1="190" y1="112" x2="190" y2="380" stroke="#3a3a3a" stroke-width="1"/>
+<text x="176" y="139" fill="#e5e5e5" font-size="15" font-weight="600" text-anchor="end">Mistral 5 Nano</text>
+<text x="176" y="155" fill="#a3a3a3" font-size="12" text-anchor="end">preview price</text>
+<path d="M190,127 h5.20 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-5.20 z" fill="#939dfa"/>
+<text x="207.19661538461537" y="145" fill="#e5e5e5" font-size="14" font-weight="600">$2.92</text>
+<text x="176" y="197" fill="#e5e5e5" font-size="15" font-weight="600" text-anchor="end">Claude Haiku 5.5</text>
+<path d="M190,179 h6.45 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-6.45 z" fill="#939dfa"/>
+<text x="208.44553846153846" y="197" fill="#e5e5e5" font-size="14" font-weight="600">$3.31</text>
+<text x="176" y="243" fill="#e5e5e5" font-size="15" font-weight="600" text-anchor="end">Mistral 5 Flash</text>
+<text x="176" y="259" fill="#a3a3a3" font-size="12" text-anchor="end">preview price</text>
+<path d="M190,231 h14.39 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-14.39 z" fill="#939dfa"/>
+<text x="216.39323076923077" y="249" fill="#e5e5e5" font-size="14" font-weight="600">$5.83</text>
+<text x="176" y="301" fill="#e5e5e5" font-size="15" font-weight="600" text-anchor="end">Claude Sonnet 5.5</text>
+<path d="M190,283 h191.29 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-191.29 z" fill="#939dfa"/>
+<text x="393.28615384615387" y="301" fill="#e5e5e5" font-size="14" font-weight="600">$61.92</text>
+<text x="176" y="353" fill="#e5e5e5" font-size="15" font-weight="600" text-anchor="end">Claude Opus 5.5</text>
+<path d="M190,335 h386.57 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-386.57 z" fill="#939dfa"/>
+<text x="588.5723076923077" y="353" fill="#e5e5e5" font-size="14" font-weight="600">$123.84</text>
+<line x1="281.46153846153845" y1="106" x2="281.46153846153845" y2="380" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="287.46153846153845" y="102" fill="#a3a3a3" font-size="12">A $29/month plan</text>
+<text x="395" y="420" fill="#6b6b6b" font-size="12" text-anchor="middle">Token cost per customer per month (USD)</text>
+<text x="40" y="448" fill="#6b6b6b" font-size="12">Token costs only: excludes cache writes, retries, tools, hosting and support. Tokenizers differ by model.</text>
+<text x="40" y="466" fill="#6b6b6b" font-size="12">Prices: Mistral and Anthropic published API pricing, December 2026 · rndx.dev</text>
+</svg>

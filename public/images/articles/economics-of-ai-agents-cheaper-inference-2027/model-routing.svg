@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 382" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Model routing: same agent, different bill</title>
+<rect width="680" height="382" rx="16" fill="#0a0a0a"/><rect x="0.5" y="0.5" width="679" height="381" rx="16" fill="none" stroke="#2a2a2a"/>
+<text x="40" y="50" fill="#e5e5e5" font-size="22" font-weight="700">Model routing: same agent, different bill</text>
+<text x="40" y="76" fill="#a3a3a3" font-size="14">The workload above, per customer per month, depending on which model handles each run.</text>
+<line x1="230" y1="112" x2="230" y2="276" stroke="#1f1f1f" stroke-width="1"/><text x="230" y="296" fill="#6b6b6b" font-size="12" text-anchor="middle">$0</text>
+<line x1="282.85714285714283" y1="112" x2="282.85714285714283" y2="276" stroke="#1f1f1f" stroke-width="1"/><text x="282.85714285714283" y="296" fill="#6b6b6b" font-size="12" text-anchor="middle">$10</text>
+<line x1="335.7142857142857" y1="112" x2="335.7142857142857" y2="276" stroke="#1f1f1f" stroke-width="1"/><text x="335.7142857142857" y="296" fill="#6b6b6b" font-size="12" text-anchor="middle">$20</text>
+<line x1="388.57142857142856" y1="112" x2="388.57142857142856" y2="276" stroke="#1f1f1f" stroke-width="1"/><text x="388.57142857142856" y="296" fill="#6b6b6b" font-size="12" text-anchor="middle">$30</text>
+<line x1="441.42857142857144" y1="112" x2="441.42857142857144" y2="276" stroke="#1f1f1f" stroke-width="1"/><text x="441.42857142857144" y="296" fill="#6b6b6b" font-size="12" text-anchor="middle">$40</text>
+<line x1="494.2857142857143" y1="112" x2="494.2857142857143" y2="276" stroke="#1f1f1f" stroke-width="1"/><text x="494.2857142857143" y="296" fill="#6b6b6b" font-size="12" text-anchor="middle">$50</text>
+<line x1="547.1428571428571" y1="112" x2="547.1428571428571" y2="276" stroke="#1f1f1f" stroke-width="1"/><text x="547.1428571428571" y="296" fill="#6b6b6b" font-size="12" text-anchor="middle">$60</text>
+<line x1="600" y1="112" x2="600" y2="276" stroke="#1f1f1f" stroke-width="1"/><text x="600" y="296" fill="#6b6b6b" font-size="12" text-anchor="middle">$70</text>
+<line x1="230" y1="112" x2="230" y2="276" stroke="#3a3a3a" stroke-width="1"/>
+<text x="216" y="145" fill="#e5e5e5" font-size="15" font-weight="600" text-anchor="end">Everything on Sonnet 5.5</text>
+<path d="M230,127 h323.29 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-323.29 z" fill="#5b62a8"/>
+<text x="565.2914285714285" y="145" fill="#e5e5e5" font-size="14" font-weight="600">$61.92</text>
+<text x="216" y="191" fill="#e5e5e5" font-size="15" font-weight="600" text-anchor="end">Routed</text>
+<text x="216" y="207" fill="#a3a3a3" font-size="12" text-anchor="end">90% Nano, 10% Sonnet 5.5</text>
+<path d="M230,179 h42.60 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-42.60 z" fill="#939dfa"/>
+<text x="284.6009714285714" y="197" fill="#e5e5e5" font-size="14" font-weight="600">$8.82</text>
+<text x="216" y="249" fill="#e5e5e5" font-size="15" font-weight="600" text-anchor="end">Everything on Nano</text>
+<path d="M230,231 h11.41 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-11.41 z" fill="#5b62a8"/>
+<text x="253.41314285714284" y="249" fill="#e5e5e5" font-size="14" font-weight="600">$2.92</text>
+<text x="415" y="316" fill="#6b6b6b" font-size="12" text-anchor="middle">Token cost per customer per month (USD)</text>
+<text x="40" y="344" fill="#6b6b6b" font-size="12">Token costs only. Routing quality depends on deciding well when to escalate.</text>
+<text x="40" y="362" fill="#6b6b6b" font-size="12">Prices: Mistral (preview) and Anthropic published API pricing, December 2026 · rndx.dev</text>
+</svg>
