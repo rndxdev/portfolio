@@ -1,8 +1,8 @@
 <template>
   <div class="rounded-lg border border-border/60 bg-surface overflow-hidden">
-    <div class="h-8 bg-gradient-to-r from-accent/40 via-cyan/25 to-emerald/25" aria-hidden="true" />
+    <img :src="AUTHOR.cover" alt="" width="600" height="200" class="block w-full aspect-[3/1] object-cover bg-border" />
     <div class="px-4 pb-4">
-      <router-link to="/about" class="relative flex items-end gap-2 -mt-4">
+      <router-link to="/about" class="relative flex items-end gap-2 -mt-6">
         <img :src="AUTHOR.avatar" alt="" width="48" height="48" class="w-12 h-12 rounded-full border-2 border-surface bg-border" />
         <span class="pb-0.5 leading-tight">
           <span class="block text-lg font-bold text-text hover:text-accent transition-colors">{{ AUTHOR.name }}</span>
@@ -19,6 +19,15 @@
         <div>
           <dt class="font-bold uppercase tracking-wider text-muted">Location</dt>
           <dd class="text-text mt-0.5">{{ AUTHOR.location }}</dd>
+        </div>
+        <div>
+          <dt class="font-bold uppercase tracking-wider text-muted">Hours</dt>
+          <dd class="text-text mt-0.5 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-accent shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21.75 15.5A9.72 9.72 0 0 1 18 16.25 9.75 9.75 0 0 1 8.25 6.5c0-1.33.27-2.6.75-3.75A9.75 9.75 0 1 0 21.75 15.5Z" />
+            </svg>
+            {{ AUTHOR.hours }}
+          </dd>
         </div>
         <div>
           <dt class="font-bold uppercase tracking-wider text-muted">Writes about</dt>

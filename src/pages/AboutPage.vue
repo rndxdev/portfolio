@@ -1,18 +1,25 @@
 <template>
   <div class="max-w-3xl mx-auto px-6 py-16 md:py-24">
+    <!-- Cover: night sky, because that's when I build -->
+    <div class="rounded-2xl overflow-hidden border border-border/60 animate-fade-up">
+      <img :src="AUTHOR.cover"
+        alt="Illustration of a moonlit night sky over a snow-capped mountain and misty pine forest"
+        width="600" height="200" class="block w-full aspect-[3/1] object-cover bg-border" />
+    </div>
+
     <!-- Profile header -->
-    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-12 animate-fade-up">
+    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-12 sm:pl-6 animate-fade-up">
       <a :href="githubUrl" target="_blank" rel="noopener noreferrer"
-        :aria-label="`${githubUsername} on GitHub (opens in new tab)`" class="shrink-0 group">
+        :aria-label="`${githubUsername} on GitHub (opens in new tab)`" class="shrink-0 group relative -mt-14">
         <div class="relative">
           <!-- Animated gradient ring -->
           <div
             class="absolute -inset-1 rounded-full bg-gradient-to-r from-accent via-cyan to-emerald opacity-60 blur-sm group-hover:opacity-100 transition-opacity duration-500"
             style="animation: gradient-shift 4s ease infinite; background-size: 200% 200%;" aria-hidden="true" />
-          <img :src="avatarUrl" alt="Ryan (rndx)" class="relative w-28 h-28 rounded-full border-2 border-bg" />
+          <img :src="avatarUrl" alt="Ryan (rndx)" width="112" height="112" class="relative w-28 h-28 rounded-full border-4 border-bg" />
         </div>
       </a>
-      <div class="text-center sm:text-left">
+      <div class="text-center sm:text-left sm:pt-3">
         <h1 class="text-3xl md:text-4xl font-bold tracking-tight">
           <span class="gradient-text">Ryan</span>
         </h1>
@@ -26,6 +33,12 @@
                 d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
             </svg>
             Michigan
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21.75 15.5A9.72 9.72 0 0 1 18 16.25 9.75 9.75 0 0 1 8.25 6.5c0-1.33.27-2.6.75-3.75A9.75 9.75 0 1 0 21.75 15.5Z" />
+            </svg>
+            Night owl
           </span>
           <a :href="githubUrl" target="_blank" rel="noopener noreferrer"
             :aria-label="`${githubUsername} on GitHub (opens in new tab)`"
@@ -50,6 +63,11 @@
       <p class="animate-fade-up animate-delay-2">
         AI is changing what one person, or one small team, can get done. I'm all in on using AI and automation to help
         businesses and individuals cut the busywork, move faster, and spend their time where it actually counts.
+      </p>
+
+      <p class="animate-fade-up animate-delay-3">
+        I'm also a night owl. Most of what I build happens at night, after the day winds down and it's quiet enough to
+        focus. If you see a new project or article land late, that's why.
       </p>
 
 

@@ -49,6 +49,9 @@ export const X_FOLLOW_URL = `https://x.com/intent/follow?screen_name=${X_HANDLE}
 export const AUTHOR = {
   name: 'Ryan',
   avatar: '/images/avatar.jpg',
+  // 3:1 banner, same as the X profile header.
+  cover: '/images/cover.jpg',
+  hours: 'Night owl. I build at night.',
   bio: 'Problem solver. I use AI and modern tech to build practical solutions for businesses and individuals, and write about what actually works.',
   location: 'Michigan',
   topics: 'AI, automation, business solutions',
