@@ -1,5 +1,5 @@
 <template>
-  <figure v-if="weeks.length" class="gh-contrib rounded-lg border border-border bg-surface p-4 overflow-x-auto">
+  <figure v-if="weeks.length" tabindex="0" role="region" aria-label="GitHub contributions over the last year (scrolls sideways)" class="gh-contrib rounded-lg border border-border bg-surface p-4 overflow-x-auto">
     <svg :viewBox="`0 0 ${svgW} ${svgH}`" :width="svgW" :height="svgH" role="img" :aria-label="ariaLabel" class="gh-svg">
       <g :transform="`translate(${PAD_L}, ${PAD_T})`">
         <text v-for="m in monthLabels" :key="`m-${m.x}`" :x="m.x" y="-4" class="gh-lbl">{{ m.label }}</text>

@@ -12,7 +12,23 @@ export const createApp = ViteSSG(
       return { top: 0 }
     },
   },
-  ({ head }) => {
+  ({ head, router, isClient }) => {
+    // After a deploy, a tab that was already open still points at the old,
+    // now-deleted page chunks, so navigating fails ("error loading dynamically
+    // imported module"). Do a full page load of the target instead, which
+    // fetches the new build. The timestamp guard stops a reload loop if the
+    // chunk is genuinely broken.
+    if (isClient) {
+      const CHUNK_ERROR = /dynamically imported module|Importing a module script failed|Failed to fetch dynamically|error loading dynamically/i
+      router.onError((error, to) => {
+        if (!CHUNK_ERROR.test(error?.message || '')) return
+        const last = Number(sessionStorage.getItem('chunk-reload-at') || 0)
+        if (Date.now() - last < 10_000) return
+        sessionStorage.setItem('chunk-reload-at', String(Date.now()))
+        window.location.assign(to.fullPath)
+      })
+    }
+
     // Site-wide default head, pages override title/description via useSeo().
     head?.push({
       title: SITE_TITLE,

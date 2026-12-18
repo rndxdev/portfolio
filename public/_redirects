@@ -9,4 +9,7 @@
 /blog/hello-world  /articles/i-build-things-on-the-internet  301!
 /blog  /articles  301!
 /blog/*  /articles/:splat  301!
+# Missing build files must 404, not fall through to the SPA HTML below
+# (an HTML body for a .js request is what breaks navigation after a deploy).
+/assets/*  /index.html  404
 /*    /index.html   200

@@ -4,10 +4,10 @@
     <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-4 animate-fade-up"><span class="gradient-text">Contact</span></h1>
     <p class="text-muted mb-2">
       Got a problem worth solving? Whether you run a business or just need something to work, tell me about it. Email me at
-      <a href="mailto:hello@rndx.dev" class="text-accent hover:underline transition-colors">hello@rndx.dev</a>.
+      <a href="mailto:hello@rndx.dev" class="text-accent underline decoration-accent/50 underline-offset-2 hover:decoration-accent transition-colors">hello@rndx.dev</a>.
     </p>
     <a :href="X_URL" target="_blank" rel="noopener noreferrer"
-      :aria-label="`Message @${X_HANDLE} on X (opens in new tab)`"
+      :aria-label="`Fastest reply: DM me on X, @${X_HANDLE} (opens in new tab)`"
       class="my-8 flex items-center gap-4 rounded-xl border border-border bg-surface p-4 hover:border-text/40 transition-colors">
       <span class="flex items-center justify-center w-10 h-10 rounded-full bg-text text-bg shrink-0" aria-hidden="true">
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>

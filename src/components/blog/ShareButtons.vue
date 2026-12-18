@@ -28,7 +28,7 @@
     <!-- Share the whole article -->
     <h3 class="text-xs font-mono uppercase tracking-wider text-accent mt-10 mb-3">Share the article</h3>
     <div class="flex flex-wrap gap-2">
-      <a :href="xUrl" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in new tab)"
+      <a :href="xUrl" target="_blank" rel="noopener noreferrer" aria-label="Post on X (opens in new tab)"
         class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-text text-bg text-sm font-medium hover:bg-white transition-colors">
         <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path :d="X_ICON" /></svg>
         Post on X
